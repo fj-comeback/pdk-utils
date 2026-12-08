@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdk-utils"
+version = "0.1.1"
+description = "Python 开发工具包：字符串、可迭代对象、文件操作、装饰器等常用工具函数"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "skyify", email = "2500083482@qq.com" },
+]
+keywords = ["utils", "toolkit", "helpers", "devtools"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+# TODO: 发布前替换为你自己的仓库地址
+# Homepage = "https://github.com/yourname/pdk-utils"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pdk = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
