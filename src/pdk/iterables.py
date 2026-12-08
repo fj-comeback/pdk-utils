@@ -1,5 +1,7 @@
 """可迭代对象工具。"""
 
+from __future__ import annotations
+
 from itertools import islice
 from typing import Any, Callable, Hashable, Iterable, Iterator, List, Tuple
 

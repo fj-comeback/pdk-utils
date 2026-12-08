@@ -1,5 +1,7 @@
 """函数工具：装饰器。"""
 
+from __future__ import annotations
+
 import functools
 import sys
 import time

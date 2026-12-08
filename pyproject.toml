@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pdk-utils"
-version = "0.1.1"
+version = "0.2.0"
 description = "Python 开发工具包：字符串、可迭代对象、文件操作、装饰器等常用工具函数"
 readme = "README.md"
 requires-python = ">=3.9"

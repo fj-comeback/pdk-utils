@@ -5,7 +5,7 @@ from .iterables import chunk, flatten, dedupe
 from .files import ensure_dir, read_text, write_text, safe_filename
 from .funcs import retry, timed
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 __all__ = [
     # strings

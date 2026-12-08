@@ -1,0 +1,40 @@
+# 发布工作流：推送 v 开头的 tag 时触发（如 v0.2.0）
+# 普通 push 不触发发布，只打 tag 才发
+name: Publish to PyPI
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  # 第一关：在 3 个 Python 版本上跑全部测试
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e . pytest
+      - run: python -m pytest
+
+  # 第二关：测试全部通过才构建并发布（Trusted Publishing，无需 API token）
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write  # Trusted Publishing 必需：允许向 PyPI 证明本次身份
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install build
+      - run: python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          print-hash: true
