@@ -7,7 +7,7 @@ from .funcs import retry, timed
 from .dicts import deep_get, invert, deep_merge
 from .times import parse_duration, humanize_duration, utc_now_iso
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 __all__ = [
     # strings
