@@ -6,6 +6,39 @@ from itertools import islice
 from typing import Any, Callable, Hashable, Iterable, Iterator, List, Tuple
 
 
+def window(iterable: Iterable[Any], size: int) -> Iterator[Tuple[Any, ...]]:
+    """滑动窗口：产出所有长度为 size 的连续窗口。
+
+    >>> list(window([1, 2, 3, 4], 2))
+    [(1, 2), (2, 3), (3, 4)]
+    """
+    if size <= 0:
+        raise ValueError("size must be a positive integer")
+    it = iter(iterable)
+    current = tuple(islice(it, size))
+    if len(current) < size:
+        return
+    yield current
+    for item in it:
+        current = current[1:] + (item,)
+        yield current
+
+
+def partition(
+    predicate: Callable[[Any], bool], iterable: Iterable[Any]
+) -> Tuple[List[Any], List[Any]]:
+    """按谓词把元素分成两组，返回 (满足, 不满足)。
+
+    >>> partition(lambda x: x > 0, [-1, 2, 3, -4])
+    ([2, 3], [-1, -4])
+    """
+    yes: List[Any] = []
+    no: List[Any] = []
+    for item in iterable:
+        (yes if predicate(item) else no).append(item)
+    return yes, no
+
+
 def chunk(iterable: Iterable[Any], size: int) -> Iterator[Tuple[Any, ...]]:
     """把可迭代对象按固定大小分块，最后一块可能不足 size。
 
