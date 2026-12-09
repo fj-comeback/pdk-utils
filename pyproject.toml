@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pdk-utils"
-version = "0.2.0"
-description = "Python 开发工具包：字符串、可迭代对象、文件操作、装饰器等常用工具函数"
+dynamic = ["version"]
+description = "Python 开发工具包：字符串、可迭代对象、字典、时间、文件操作、装饰器等常用工具函数"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -29,8 +29,13 @@ classifiers = [
 ]
 
 [project.urls]
-# TODO: 发布前替换为你自己的仓库地址
-# Homepage = "https://github.com/yourname/pdk-utils"
+Homepage = "https://github.com/fj-comeback/pdk-utils"
+Repository = "https://github.com/fj-comeback/pdk-utils"
+Issues = "https://github.com/fj-comeback/pdk-utils/issues"
+Changelog = "https://github.com/fj-comeback/pdk-utils/releases"
+
+[tool.setuptools.dynamic]
+version = { attr = "pdk.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
